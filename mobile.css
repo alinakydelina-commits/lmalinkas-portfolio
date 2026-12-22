@@ -114,3 +114,35 @@
 @media (max-width: 800px) {
   .mobile-case-break { display: initial; }
 }
+
+/* Phone layout: comfortable reading and touch targets. */
+@media(max-width:800px){
+ html{scroll-padding-top:16px}
+ body{overflow-wrap:break-word}
+ main{width:100%;max-width:100%}
+ #projects{display:grid;grid-template-columns:minmax(0,1fr);width:auto;max-width:none;margin:0;padding:40px 16px;gap:36px}
+ #projects .profile-sidebar{position:static;width:100%;max-width:100%;min-width:0;padding:0}
+ #projects .profile-logo{width:min(270px,78%);margin-bottom:24px}
+ #projects .profile-description{font-size:20px;line-height:1.4;margin-bottom:24px}
+ #projects .profile-contacts{font-size:18px;gap:4px;margin-bottom:24px}
+ #projects .profile-sidebar .resume-button{margin-inline:0}
+ #projects .project-list{width:100%;max-width:100%;padding:0;justify-self:stretch}
+ .project-index{padding-top:12px;padding-bottom:28px}
+ .index-row{font-size:22px;min-height:52px;gap:10px}
+ .index-row>span:first-child{max-width:90%}
+ #projects .project{width:100%;margin-bottom:18px;border-radius:16px}
+ #projects .project .art{border-radius:15px}
+ #projects .project-fokus .fokus-cover-copy{font-size:12px;line-height:1.25;bottom:32%;max-width:65%}
+ .project-tags{gap:4px;inset-inline:4%;inset-block-end:5%}
+ .project-work-tag{font-size:10px;padding:5px 7px;line-height:1.2;border-radius:7px}
+ #projects .project-concept-pair{grid-template-columns:minmax(0,1fr);gap:18px}
+ #projects .project-concept-pair>.project{aspect-ratio:1;margin:0}
+ #skillz,.about-section,#achievements{padding-inline:16px}
+ .about-layout{width:100%;grid-template-columns:minmax(0,1fr)}
+ .about-copy p{font-size:17px;line-height:1.5}
+ .hero .sphere-title{left:9vw;top:38%;width:82vw;max-width:82vw;transform:translateY(-50%)}
+ .hero .hero-nav{left:9vw;bottom:max(52px,10svh);right:9vw;gap:8px}
+ .hero .hero-nav a{font-size:20px;min-height:44px;gap:12px}
+ .hero .hero-role{display:none}
+}
+@media(max-width:380px){.index-row{font-size:20px}.project-work-tag{font-size:9px;padding:4px 6px}.profile-description{font-size:18px}}
