@@ -34,53 +34,6 @@ new IntersectionObserver(([entry]) => {
   galleryVisible = entry.isIntersecting;
   scheduleGallery();
 }, { threshold: 0.25 }).observe(photoGallery);
-const achievements = document.querySelector('#achievements');
-const achievementsStage = achievements.querySelector('.education-stage');
-const achievementsViewport = achievements.querySelector('.education-viewport');
-const achievementsTrack = achievements.querySelector('.education-track');
-const reduceAchievementsMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let achievementsWidth = 0;
-let achievementsTravel = 0;
-let achievementsPinTop = 0;
-let achievementsFrame = 0;
-
-function renderAchievements() {
-  achievementsFrame = 0;
-  if (!achievementsTravel) return;
-  const elapsed = achievementsPinTop - achievements.getBoundingClientRect().top;
-  const progress = Math.max(0, Math.min(1, elapsed / achievementsTravel));
-  achievements.style.setProperty('--education-offset', `${-achievementsWidth * progress}px`);
-}
-
-function measureAchievements() {
-  if (!reduceAchievementsMotion.matches && window.innerWidth > 800) {
-    achievements.classList.add('is-scroll-driven');
-    achievementsPinTop = parseFloat(getComputedStyle(achievementsStage).top);
-    achievementsWidth = Math.max(0, achievementsTrack.scrollWidth - achievementsViewport.clientWidth);
-    const stageFits = achievementsStage.offsetHeight + achievementsPinTop <= window.innerHeight;
-    if (stageFits && achievementsWidth) {
-      achievementsTravel = Math.min(achievementsWidth, Math.round(window.innerHeight * 1.65));
-      achievements.style.setProperty('--education-travel', `${achievementsTravel}px`);
-      return renderAchievements();
-    }
-  }
-
-  achievementsTravel = 0;
-  achievements.classList.remove('is-scroll-driven');
-  achievements.style.removeProperty('--education-travel');
-  achievements.style.removeProperty('--education-offset');
-}
-
-window.addEventListener('scroll', () => {
-  if (achievementsTravel && !achievementsFrame) {
-    achievementsFrame = requestAnimationFrame(renderAchievements);
-  }
-}, { passive: true });
-window.addEventListener('resize', measureAchievements);
-reduceAchievementsMotion.addEventListener('change', measureAchievements);
-new ResizeObserver(measureAchievements).observe(achievementsStage);
-measureAchievements();
-
 const paintingTrack = document.querySelector('#painting-track');
 const paintingArrows = [...document.querySelectorAll('[data-painting-direction]')];
 

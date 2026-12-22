@@ -1,0 +1,101 @@
+/* Project index and compact recommendations. */
+.project-index{padding:0 0 24px}
+.index-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.project-index h2{font:500 13px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#858580;margin:0}
+.index-reset{border:0;padding:8px 0;background:transparent;color:#92928d;font-size:13px}
+.index-reset[aria-pressed="true"]{color:#f2f1ed}
+.index-filters{display:grid;gap:2px}
+.index-row{display:flex;align-items:baseline;gap:14px;width:100%;padding:10px 0;background:none;border:0;color:#e7e7e4;text-align:left;font-size:clamp(18px,1.65vw,28px);font-weight:400;line-height:1.3;letter-spacing:-.035em}
+.index-row>span:first-child{min-width:0}
+.index-leader{flex:1;min-width:20px;border-bottom:2px dotted #343434}
+.index-arrow{font-size:.65em;color:#77776f}
+.index-row:hover,.index-row[aria-pressed="true"]{color:#fff}
+.index-row[aria-pressed="true"] .index-arrow{color:#c3f29b}
+.index-row[aria-pressed="true"] .index-leader{border-color:#aaa}
+.recommendation-strip{display:flex;align-items:center;gap:16px;padding:18px 0 20px;border-top:1px solid #303030;border-bottom:1px solid #303030;font-size:clamp(11px,1vw,14px)}
+.recommendation-label{color:#92928d;flex:none}
+.recommendation-people{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.recommendation-people a{display:flex;align-items:center;gap:7px;flex:none}
+.recommendation-avatar{display:block;width:28px;height:28px;object-fit:cover;object-position:top;border-radius:50%;background:#272727;flex:none}
+.recommendation-initials{display:grid;place-items:center;font-size:10px;letter-spacing:.02em;color:#deded8;border:1px solid #444}
+.recommendation-all{white-space:nowrap;flex:none;color:#aaa}
+.filter-status{color:#92928d;font-size:12px;margin:12px 0 20px;min-height:18px}
+#project-grid .project[hidden]{display:none!important}
+#project-grid>.project-placeholder-pair[hidden]{display:none!important}
+#project-grid .project-placeholder-pair.is-filter-single{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}
+#project-grid .project-placeholder-pair.is-filter-single>.project{max-width:50%}
+#achievements{padding:0;margin:0 0 60px;scroll-margin-top:32px}
+#achievements .education-stage{padding:32px 0 24px}
+#achievements .education-stage>h2{font-size:28px}
+#achievements .education-viewport{overflow-x:auto;padding:8px 0 20px;scroll-snap-type:x proximity}
+#achievements .education-track{flex-wrap:nowrap;width:max-content;transform:none}
+#achievements .education-card{scroll-snap-align:start;scroll-margin:12px}
+#achievements .education-card:target{outline:1px solid #888;outline-offset:6px}
+@media(min-width:801px){#projects{padding-top:36px}.recommendation-strip{gap:12px}.recommendation-people{gap:12px}}
+@media(min-width:801px) and (max-width:1250px){.recommendation-strip{flex-wrap:wrap}.recommendation-people{flex:1 1 auto;gap:12px}.recommendation-all{margin-left:auto}}
+@media(max-width:800px){.project-index{padding-bottom:20px}.index-heading{margin-bottom:12px}.index-row{font-size:clamp(18px,4vw,24px);padding:12px 0;gap:10px}.index-row>span:first-child{max-width:88%}.index-leader{min-width:10px}.recommendation-strip{flex-wrap:wrap;gap:12px;font-size:13px}.recommendation-label{width:100%}.recommendation-people{flex:1 1 100%;flex-wrap:wrap;gap:12px 16px}.recommendation-all{margin-top:2px;min-height:32px;display:flex;align-items:center}.filter-status{margin-bottom:16px}#project-grid .project-placeholder-pair.is-filter-single>.project{max-width:100%}}
+
+/* Temporarily hide the reset control and recommendation strip. */
+.index-reset,.recommendation-strip{display:none!important}
+
+/* Clear concept designation on each concept cover. */
+#project-grid>a.project{position:relative}
+.project-concept-label{position:absolute;z-index:3;inset-block-start:clamp(12px,1.4vw,24px);inset-inline-start:clamp(12px,1.4vw,24px);display:inline-block;padding:0;border:0;border-radius:0;background:none;color:#171717;font:500 clamp(12px,1vw,16px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:none;pointer-events:none}
+@media(max-width:800px){.project-concept-label{inset-block-start:10px;inset-inline-start:12px;padding:0;font-size:12px}}
+
+.profile-description .profile-previous{display:block;margin-top:12px}
+
+/* Place text labels in clear areas of each original cover. */
+.project-kolobox .project-concept-label{color:#fff}
+.project-dodo .project-concept-label{inset-block-start:auto;inset-block-end:7%;inset-inline-start:4%}
+#project-grid>a[href="projects/luna.html"] .project-concept-label{inset-block-start:19%;inset-inline-start:3%;color:#101c35}
+
+/* Readable project metadata and explicit work type. */
+#project-grid .project-cover-year{font-size:clamp(14px,1.3vw,22px);font-weight:500;line-height:1.25}
+#project-grid .project-yuh .project-cover-meta{color:#10291f;gap:clamp(12px,1.4vw,24px)}
+#project-grid .project-yuh .project-cover-award{color:#17452b;text-shadow:none;font-weight:600}
+#project-grid .project-yuh .project-cover-award svg{filter:none}
+.project-assignment-meta{white-space:nowrap;gap:clamp(10px,1.1vw,18px)}
+.project-discipline-label{position:absolute;z-index:2;inset-block-start:clamp(12px,1.4vw,24px);inset-inline-start:clamp(12px,1.4vw,24px);color:#17202a;font:500 clamp(14px,1.3vw,22px)/1.25 Arial,Helvetica,sans-serif;pointer-events:none}
+@media(max-width:800px){#project-grid .project-cover-year{font-size:14px}.project-discipline-label{font-size:14px;inset-block-start:10px;inset-inline-start:12px}#project-grid .project-assignment-meta{font-size:12px;gap:10px}}
+
+/* More breathing room around the index. */
+.project-index{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(32px,4vw,64px)}
+@media(max-width:800px){.project-index{padding-top:48px;padding-bottom:40px}}
+
+/* Square Kolobox and LUNA covers share one row. */
+#projects .project-concept-pair{aspect-ratio:auto;align-items:start}
+#projects .project-concept-pair>.project{aspect-ratio:1/1;position:relative;margin:0}
+#projects .project-concept-pair>.project>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#project-grid .project-concept-pair .project-cover-year{font-size:clamp(12px,1.1vw,18px)}
+#project-grid .project-concept-pair .project-kolobox .project-cover-year{inset-block-start:auto;inset-block-end:4%;inset-inline-start:4%;inset-inline-end:auto;color:#fff}
+#project-grid .project-concept-pair .project-luna .project-assignment-meta{inset-block-start:auto;inset-block-end:4%;inset-inline-start:4%;inset-inline-end:auto;gap:10px;color:#101c35;font-size:clamp(11px,1.1vw,18px)}
+#project-grid .project-concept-pair .project-kolobox .project-concept-label{inset-block-start:4%;inset-inline-start:4%}
+@media(max-width:540px){#projects .project-concept-pair{grid-template-columns:1fr}#project-grid .project-concept-pair .project-cover-year,#project-grid .project-concept-pair .project-luna .project-assignment-meta{font-size:14px}}
+
+/* Translucent concept labels, matching the supplied reference. */
+.project-concept-label{padding:8px 14px;border:1px solid #ffffff38;border-radius:12px;background:rgba(235,235,232,.32);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);box-shadow:inset 0 1px 1px #ffffff30,0 3px 12px #00000012;color:#454541;font:400 clamp(12px,1.1vw,18px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:0}
+.project-kolobox .project-concept-label{background:rgba(28,40,17,.28);color:#f2f2e8}
+@media(max-width:800px){.project-concept-label{padding:6px 10px;border-radius:9px;font-size:12px}}
+
+/* Work tags and unified concept labels. */
+#project-grid a.project{position:relative}
+.project-tags{position:absolute;z-index:3;inset-inline:4%;inset-block-end:4%;display:flex;flex-wrap:wrap;align-items:center;gap:7px;pointer-events:none}
+.project-work-tag,#project-grid .project-concept-label{display:inline-block;padding:7px 12px;border:1px solid #ffffff30;border-radius:10px;background:rgba(28,34,22,.22);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);box-shadow:inset 0 1px 2px #ffffff25,0 3px 12px #00000012;color:#f2f2e8;font:400 clamp(11px,1vw,16px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none}
+#project-grid .project-concept-label,#project-grid .project-concept-pair .project-kolobox .project-concept-label,#project-grid .project-dodo .project-concept-label,#project-grid a[href="projects/luna.html"] .project-concept-label{inset-block-start:4%;inset-block-end:auto;inset-inline-start:4%;inset-inline-end:auto;color:#f2f2e8;background:rgba(28,34,22,.22)}
+@media(max-width:800px){.project-tags{gap:5px}.project-work-tag,#project-grid .project-concept-label{padding:6px 9px;border-radius:8px;font-size:11px}}
+
+#projects .project-fokus .fokus-cover-copy{bottom:20%}
+@media(max-width:800px){#projects .project-fokus .fokus-cover-copy{bottom:36%}}
+
+/* Concept is text-only; work tags keep their translucent backgrounds. */
+#project-grid .project-concept-label,#project-grid .project-concept-pair .project-kolobox .project-concept-label,#project-grid .project-dodo .project-concept-label,#project-grid a[href="projects/luna.html"] .project-concept-label{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#17202a}
+#project-grid .project-concept-pair .project-kolobox .project-concept-label{color:#fff}
+
+/* Center the Dodo logo/title vertically without moving them sideways or moving the phone. */
+#projects .dodo-cover .dodo-brand-mask{position:absolute;z-index:1;left:0;top:8%;width:35%;height:60%;background:#fff;pointer-events:none}
+#projects .dodo-cover>img.dodo-brand-layer{z-index:2;clip-path:inset(8% 65% 32% 0);transform:translateY(12.5%);pointer-events:none}
+
+/* Align the title with the logo while keeping the logo fixed. */
+#projects .dodo-cover>img.dodo-brand-layer{clip-path:inset(8% 65% 54% 0)}
+#projects .dodo-cover>img.dodo-title-layer{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;clip-path:inset(46% 65% 32% 0);transform:translate(-1%,12.5%);pointer-events:none}

@@ -1,0 +1,5 @@
+/* Keep the source product visual and render the editable portfolio caption above it. */
+.fokus-overview-cover{position:relative;container-type:inline-size;aspect-ratio:1756/988;background:#5700ec;overflow:hidden;border-radius:24px;color:#fff}
+.fokus-overview-cover>img{display:block;width:100%;height:100%;object-fit:contain}
+.fokus-overview-cover .fokus-cover-mask{position:absolute;left:1%;top:85%;width:34.5%;height:12%;background:#5700ec;z-index:1}
+.fokus-overview-cover .fokus-cover-copy{position:absolute;left:3.2%;bottom:5.5%;width:33%;z-index:2;font:400 1.8cqw/1.22 Arial,Helvetica,sans-serif;letter-spacing:normal;text-align:left;color:#fff;background:#5700ec}
